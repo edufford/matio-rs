@@ -4,6 +4,7 @@ fn main() {
     let out = cmake::Config::new("matio")
         .define("MATIO_SHARED", "OFF")
         .define("MATIO_MAT73", "OFF")
+        .define("MATIO_WITH_ZLIB", "OFF")
         .build();
     println!(
         "cargo:rustc-link-search={}",
@@ -18,10 +19,8 @@ fn main() {
         println!("cargo:rustc-link-lib=libmatio");
         if let Ok(lib_dir) = std::env::var("ZLIB_LIB_DIR") {
             println!("cargo:rustc-link-search={}", lib_dir);
-        } else {
-            panic!("ZLIB_LIB_DIR environment variable not set");
+            println!("cargo:rustc-link-lib=zlib");
         }
-        println!("cargo:rustc-link-lib=zlib");
     } else {
         println!("cargo:rustc-link-lib=matio");
         println!("cargo:rustc-link-lib=z");
